@@ -19,7 +19,8 @@ export const GET = route<Id>("films", async (_request, { params }) => {
   const { user, profile } = await requireUser();
   const film = await getFilm(z.uuid().parse((await params).id), user.id);
   const quiet = Date.now() - Date.parse(film.updated_at);
-  if (film.status === "making") after(() => nudgeFilm(film.id).then(dispatch).catch((e) => logError("films", e, { userId: user.id })));
+  // Pieces already with a provider when a film pauses still have to be collected.
+  if (film.status === "making" || film.status === "paused") after(() => nudgeFilm(film.id).then(dispatch).catch((e) => logError("films", e, { userId: user.id })));
   // The server that was writing it has gone.
   else if (film.status === "writing" && quiet > 60_000) after(() => writeFilm(film.id));
   return Response.json(await filmView(film, profile), { headers: { "Cache-Control": "no-store" } });

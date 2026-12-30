@@ -168,7 +168,11 @@ describe.skipIf(!local).concurrent("films", () => {
     const stopped = await finish(film.id);
     expect(stopped.status).toBe("paused");
     expect(stopped.error).toMatch(/Scene 2 failed 3 times/);
-    expect((await parts(film.id)).filter((p) => p.part === "scene:s1").map((p) => p.status)).toEqual(["failed", "ready"]);
+    // The film can stop while another scene's second try is still running. That one still finishes.
+    await expect.poll(async () => {
+      await films.nudgeFilm(film.id);
+      return (await parts(film.id)).filter((p) => p.part === "scene:s1").map((p) => p.status);
+    }, { timeout: 20_000, interval: 250 }).toEqual(["failed", "ready"]);
     const { data } = await db.from("credit_charges").select("amount, id").eq("user_id", profile.id);
     for (const p of (await parts(film.id)).filter((x) => x.status === "failed")) expect(data!.find((c) => c.id === p.charge_id)!.amount).toBe(0);
     stopped.story!.scenes[1].action = "They laugh.";

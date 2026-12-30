@@ -41,7 +41,7 @@ export function FilmPage({ id }: { id: string }) {
     [store],
   );
   const status = view?.film.status;
-  const active = !view || status === "writing" || status === "making";
+  const active = !view || status === "writing" || status === "making" || (status === "paused" && view.parts.some((p) => p.status === "running" || p.status === "queued"));
   useEffect(() => {
     if (!active) return;
     let stopped = false;
