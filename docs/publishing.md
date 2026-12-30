@@ -59,7 +59,7 @@ You need a Mac with Xcode and membership of the [Apple Developer Program](https:
 1. On the Mac, choose a bundle ID you'll keep, such as `com.yourname.nova`.
 
    ```bash
-   cd nova-ai/mobile
+   cd mobile
    npm install
    NOVA_SITE_URL="https://your-domain" NOVA_BUNDLE_ID="com.yourname.nova" npm run sync
    npm run open

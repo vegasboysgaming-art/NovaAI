@@ -104,7 +104,7 @@ The check reads words, not pictures, and no check is perfect. The AI companies' 
 
 ## Go live on Vercel
 
-1. Import the repository and set **Root Directory** to `nova-ai`.
+1. Import the repository. Vercel recognises it as a Next.js app.
 2. Add the same environment variables, with `NEXT_PUBLIC_SITE_URL` set to your real address.
 3. In Supabase, change the Site URL to that address and add `https://your-domain/**` as a redirect URL.
 4. In Supabase, set up custom SMTP under **Authentication → Emails**. The built-in sender is only for testing and
